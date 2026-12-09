@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.moltmentions/mcp",
+  "title": "MoltMentions",
+  "description": "Track how AI engines answer questions about your brand: prompts, runs, citations and fixes.",
+  "version": "1.0.0",
+  "websiteUrl": "https://moltmentions.dev",
+  "repository": {
+    "url": "https://github.com/thrivestack-platform/moltmentions-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.moltmentions.dev/v1/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@moltmentions/mcp-server",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

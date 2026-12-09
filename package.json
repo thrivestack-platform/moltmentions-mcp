@@ -1,0 +1,31 @@
+{
+  "name": "@moltmentions/mcp-server",
+  "version": "1.0.0",
+  "mcpName": "dev.moltmentions/mcp",
+  "description": "MoltMentions MCP server: track how AI engines answer questions about your brand. Stdio wrapper around the hosted server at https://mcp.moltmentions.dev/v1/mcp.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://moltmentions.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thrivestack-platform/moltmentions-mcp.git"
+  },
+  "bugs": {
+    "email": "support@thrivestack.ai"
+  },
+  "keywords": ["mcp", "mcp-server", "aeo", "geo", "ai-visibility", "ai-search", "brand-monitoring", "citations"],
+  "bin": {
+    "moltmentions-mcp": "bin/moltmentions-mcp.js"
+  },
+  "files": ["bin", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "mcp-remote": "0.18.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
