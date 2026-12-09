@@ -1,5 +1,7 @@
 # MoltMentions MCP server
 
+[![AllMCPs Verified](https://allmcps.com/api/badge/moltmentions)](https://allmcps.com/mcp/moltmentions?verify=df1e7b3f-0d8c-4563-99d1-edf9bb1a0386)
+
 [MoltMentions](https://moltmentions.dev) shows how AI engines answer questions about your brand. This MCP server lets Claude, Cursor, VS Code and other MCP-compatible tools work with it: build a brand profile, write the prompts your buyers ask, run them on AI engines, read how the engines answer and which sites they cite, and turn the gaps into content recommendations and site-audit fixes.
 
 The server is hosted. You add one URL to your AI tool and sign in once.
