@@ -11,7 +11,7 @@ The server is hosted. You add one URL to your AI tool and sign in once.
 | **Authentication** | OAuth 2.1 (recommended), or an API key sent as `Authorization: Bearer` |
 | **Docs** | https://docs.moltmentions.dev/mcp/introduction |
 | **Registry name** | `dev.moltmentions/mcp` |
-| **Support** | support@thrivestack.ai |
+| **Support** | support@moltmentions.dev |
 
 ## What you can do
 

@@ -11,7 +11,7 @@
     "url": "git+https://github.com/thrivestack-platform/moltmentions-mcp.git"
   },
   "bugs": {
-    "email": "support@thrivestack.ai"
+    "email": "support@moltmentions.dev"
   },
   "keywords": ["mcp", "mcp-server", "aeo", "geo", "ai-visibility", "ai-search", "brand-monitoring", "citations"],
   "bin": {
