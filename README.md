@@ -2,34 +2,54 @@
 
 [![AllMCPs Verified](https://allmcps.com/api/badge/moltmentions)](https://allmcps.com/mcp/moltmentions?verify=df1e7b3f-0d8c-4563-99d1-edf9bb1a0386)
 
-[MoltMentions](https://moltmentions.dev) shows how AI engines answer questions about your brand. This MCP server lets Claude, Cursor, VS Code and other MCP-compatible tools work with it: build a brand profile, write the prompts your buyers ask, run them on AI engines, read how the engines answer and which sites they cite, and turn the gaps into content recommendations and site-audit fixes.
+**Ask your AI assistant how AI search talks about your brand.** [MoltMentions](https://moltmentions.dev) asks the questions your buyers ask on the AI engines, stores every answer, and shows how often your brand is mentioned and cited, who is named instead, and what to fix. This hosted MCP server puts all of it inside Claude, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI and any other MCP-compatible tool.
 
-The server is hosted. You add one URL to your AI tool and sign in once.
+You add one URL to your AI tool and sign in once. There is nothing to install or run.
 
 | | |
 |---|---|
 | **Server URL** | `https://mcp.moltmentions.dev/v1/mcp` |
-| **Transport** | Streamable HTTP (remote) |
+| **Transport** | Streamable HTTP (remote, hosted) |
 | **Authentication** | OAuth 2.1 (recommended), or an API key sent as `Authorization: Bearer` |
+| **Tools** | 67, grouped by job (see [Tools](#tools)) |
+| **Prompts** | 5 built-in goals (see [Built-in prompts](#built-in-prompts)) |
 | **Docs** | https://docs.moltmentions.dev/mcp/introduction |
 | **Registry name** | `dev.moltmentions/mcp` |
 | **Support** | support@moltmentions.dev |
 
 ## What you can do
 
-| Goal | Example tools |
-|---|---|
-| Build the brand profile | `enrich_brand_kit`, `get_brand_preferences`, `update_brand_preferences` |
-| Write prompts | `generate_prompts`, `generate_prompts_for_topics`, `add_prompts`, `add_topics` |
-| Run them on AI engines | `start_run`, `get_run` (ChatGPT, Google AI Overview, Gemini, Google AI Mode, Bing AI Mode, Meta AI, Google Search, Bing Search, Google News) |
-| Read the answers | `get_run_results`, `get_prompt_answers`, `get_prompt_metrics`, `get_cited_domains` |
-| Get recommendations | `generate_content_recommendations`, `start_audit`, `get_audit_recommendations` |
-| Plan and report | `get_cost_estimate`, `get_assessment_playbook`, `get_report_template` |
-| Track your balance | `get_wallet_balance`, `get_wallet_ledger`, `get_usage` |
+1. **Build a brand profile.** Read a website and build the brand's profile: details, buyers, competitors, personas and topics. Save your preferences.
+2. **Write the prompts your buyers ask.** Generate prompts for one topic or several at once, choose the ones to keep, and save them to your library.
+3. **Run them on AI engines.** Ask your saved prompts on up to nine engines, for all prompts or only one topic, country or language.
+4. **Read the answers.** Read every answer of a run, one prompt over time, and visibility per prompt, topic and overall: mentions, citations, share of voice and who wins instead.
+5. **See what the engines cite.** List the websites and pages the engines draw on, most-cited first.
+6. **Fix the gaps.** Turn gaps in the answers into content recommendations, audit your whole site or a single page for AI readiness, check how well AI crawlers can read it, and get a brief to write each piece from.
+7. **Monitor ChatGPT Ads.** See which ads ChatGPT shows on your prompts, who the rival advertisers are and why you show few or none (available when the feature is enabled for the account).
+8. **Plan, report and track spend.** See an estimate before anything uses your balance, get report templates and design guides, and read your balance, history and usage.
 
-Every tool, with its parameters, is on the [Tools page](https://docs.moltmentions.dev/mcp/tools).
+### Supported AI engines
 
-Pricing is pay-as-you-go from a prepaid balance, with a free starter balance for new accounts. Ask for a cost estimate before you run anything.
+ChatGPT, Google AI Overview, Gemini, Google AI Mode, Bing AI Mode, Meta AI, Google Search, Bing Search and Google News. Pass the engines you want to `start_run`; every prompt is asked on every engine you choose.
+
+### Example questions
+
+- "Build a brand profile for acme.com and show me the competitors it found."
+- "Generate 10 prompts about CRM software for acme.com, then run them on ChatGPT and Gemini."
+- "How did the engines answer in my latest run, and which prompts mention us?"
+- "Which websites do the engines cite instead of us, and what should we publish?"
+
+### Built-in prompts
+
+The server registers five prompts, which appear as one-click starters in Claude and in the prompt or slash-command menu of other clients. Each carries only the goal; the steps and the spend rules come from `get_assessment_playbook`, so every assistant follows the same plan and asks for your yes before anything uses your balance.
+
+| Prompt | What it does | Arguments |
+|---|---|---|
+| `run_brand_assessment` | Assess how visible a brand is in AI answers: how often it is mentioned and cited, who wins instead, where it loses and what to do next. | `domain` (required), `market`, `topic` |
+| `find_my_gaps` | Find the prompts, topics and AI engines where a brand is losing, and who is named instead. | `domain` |
+| `compare_with_competitors` | See whether a brand is mentioned and cited compared with its competitors. | `domain` |
+| `recheck_visibility` | Re-check a brand's visibility with the saved prompts and see what changed since the last run. | `domain` |
+| `check_my_spend` | See what you have spent on MoltMentions, call by call, and your balance. | none |
 
 ## Tools
 
@@ -171,6 +191,8 @@ Access: **Read-only** tools change nothing. **Uses balance** tools start paid wo
 
 ## Connect
 
+Step-by-step guides for each client are in the [setup guide](https://docs.moltmentions.dev/mcp/setup).
+
 ### Claude
 
 Add a custom connector in Claude's connector settings and paste the server URL. Claude handles the sign-in.
@@ -208,25 +230,26 @@ Create an API key in your MoltMentions account and send it as a header:
 }
 ```
 
-Treat the key like a password. It works only for the brand it was created for.
+## Authentication
 
-### Stdio-only clients
+- **OAuth 2.1** (recommended). The first connection sends you to MoltMentions to sign in and allow access. Your session persists across conversations and there is no key to paste.
+- **API key.** A key from your MoltMentions account, sent as an `Authorization: Bearer` header. It works only for the brand it was created for, and anyone with the key can use that brand's prepaid balance, so treat it like a password. You can rotate or revoke a key at any time; a revoked key stops working on its next call. Personal access tokens from other ThriveStack connectors are not accepted by this server.
 
-```bash
-npx -y @moltmentions/mcp-server
-```
+An unauthenticated request returns `401` with OAuth discovery metadata. That is expected.
 
-This runs a small wrapper that connects to the hosted server and handles the OAuth sign-in. To use an API key instead:
+## Pricing
 
-```bash
-npx -y @moltmentions/mcp-server --header "Authorization: Bearer YOUR_API_KEY"
-```
+MoltMentions is pay-as-you-go from a prepaid balance, with a free starter balance for new accounts and no monthly fee. Tools labelled **Uses balance** start paid work: ask for a cost estimate first (`get_cost_estimate`), and your AI client may ask you to confirm before it runs. See your balance, history and usage with `get_wallet_balance`, `get_wallet_ledger` and `get_usage`.
 
-Step-by-step guides for each client are in the [setup guide](https://docs.moltmentions.dev/mcp/setup).
+## Documentation and support
+
+- [Overview](https://docs.moltmentions.dev/mcp/introduction), [Setup](https://docs.moltmentions.dev/mcp/setup), [Tools](https://docs.moltmentions.dev/mcp/tools) and [Prompts](https://docs.moltmentions.dev/mcp/prompts)
+- Where this server is listed: [docs.moltmentions.dev/mcp/directories](https://docs.moltmentions.dev/mcp/directories)
+- Questions or problems: support@moltmentions.dev
 
 ## About this repository
 
-This repository holds the public listing for the hosted MoltMentions MCP server: the registry metadata (`server.json`) and the npm stdio wrapper. The server itself is not open source.
+This repository holds the public listing for the hosted MoltMentions MCP server: the registry metadata (`server.json`). The server itself is not open source.
 
 ## License
 
