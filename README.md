@@ -230,6 +230,20 @@ Create an API key in your MoltMentions account and send it as a header:
 }
 ```
 
+### Stdio-only clients
+
+For clients that can only start a local command, a small wrapper connects to the hosted server and handles the OAuth sign-in:
+
+```bash
+npx -y @moltmentions/mcp-server
+```
+
+To use an API key instead:
+
+```bash
+npx -y @moltmentions/mcp-server --header "Authorization: Bearer YOUR_API_KEY"
+```
+
 ## Authentication
 
 - **OAuth 2.1** (recommended). The first connection sends you to MoltMentions to sign in and allow access. Your session persists across conversations and there is no key to paste.
@@ -249,7 +263,7 @@ MoltMentions is pay-as-you-go from a prepaid balance, with a free starter balanc
 
 ## About this repository
 
-This repository holds the public listing for the hosted MoltMentions MCP server: the registry metadata (`server.json`). The server itself is not open source.
+This repository holds the public listing for the hosted MoltMentions MCP server: the registry metadata (`server.json`) and the npm stdio wrapper in `bin/`. The server itself is not open source.
 
 ## License
 
