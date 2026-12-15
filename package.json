@@ -1,6 +1,6 @@
 {
   "name": "@moltmentions/mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mcpName": "dev.moltmentions/mcp",
   "description": "MoltMentions MCP server: track how AI engines answer questions about your brand. Stdio wrapper around the hosted server at https://mcp.moltmentions.dev/v1/mcp.",
   "type": "module",
