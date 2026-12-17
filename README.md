@@ -12,7 +12,7 @@ You add one URL to your AI tool and sign in once. There is nothing to install or
 | **Server URL** | `https://mcp.moltmentions.dev/v1/mcp` |
 | **Transport** | Streamable HTTP (remote, hosted) |
 | **Authentication** | OAuth 2.1 (recommended), or an API key sent as `Authorization: Bearer` |
-| **Tools** | 71, grouped by job (see [Tools](#tools) and [What the tools can do](#what-the-tools-can-do)) |
+| **Tools** | 72, grouped by job (see [Tools](#tools) and [What the tools can do](#what-the-tools-can-do)) |
 | **Prompts** | 5 built-in goals (see [Built-in prompts](#built-in-prompts)) |
 | **Docs** | https://docs.moltmentions.dev/mcp/introduction |
 | **Registry name** | `dev.moltmentions/mcp` |
@@ -56,9 +56,9 @@ The server registers five prompts, which appear as one-click starters in Claude 
 
 ## What the tools can do
 
-Most of the 71 tools only read. These are the ones that do more, in plain words:
+Most of the 72 tools only read. These are the ones that do more, in plain words:
 
-- **Pay.** Tools labelled **Uses balance** start paid work (runs, audits, crawl checks, prompt generation, content recommendations, keeping results) and charge your prepaid MoltMentions balance. The built-in playbook tells your assistant to quote the price with `account_wallet_estimate` and wait for your clear yes first. ChatGPT Ads runs also need a `max_cost` and are refused if the real price is higher. No tool adds funds or touches a payment method.
+- **Pay.** Tools labelled **Uses balance** start paid work (runs, audits, crawl checks, adding or importing prompts, prompt generation, content recommendations, keeping results) and charge your prepaid MoltMentions balance. The built-in playbook tells your assistant to quote the price with `account_wallet_estimate` and wait for your clear yes first. ChatGPT Ads runs also need a `max_cost` and are refused if the real price is higher. No tool adds funds or touches a payment method.
 - **Delete.** `answers_prompts_delete` deletes prompts, and `account_brands_archive` deletes a brand (its domain cannot be used for a new brand in the same account). Both are marked destructive and tell your assistant to confirm with you first. `answers_prompt_update`, `answers_brand_kit_update` and `account_brands_update` replace saved values.
 - **Send.** Two feedback tools, `send_feedback` and `get_more_tools`, send one short sentence to the MoltMentions team about a missing capability, a problem or something that worked well. They tell your assistant to ask you first, and they never carry the conversation, its history or a summary of it. No tool sends email or messages to anyone else.
 - **Publish.** No tool publishes content or posts anywhere. The report tools only return a design guide and a template for your assistant to fill in.
@@ -68,7 +68,7 @@ Usage analytics: every tool also accepts three optional arguments, `context` (a 
 
 ## Tools
 
-The server exposes 71 tools, grouped by job. Each is also described, with every parameter, on the [Tools page](https://docs.moltmentions.dev/mcp/tools).
+The server exposes 72 tools, grouped by job. Each is also described, with every parameter, on the [Tools page](https://docs.moltmentions.dev/mcp/tools).
 
 Access: **Read-only** tools change nothing. **Uses balance** tools start paid work from your prepaid balance. **Saves data** tools write to your workspace. **Deletes data** tools remove things from your workspace. **Sends feedback** tools send a short note to the MoltMentions team. The ChatGPT Ads tools are available when that feature is enabled for the account. Every call needs a signed-in session or an API key sent as a Bearer token.
 
@@ -97,7 +97,8 @@ Access: **Read-only** tools change nothing. **Uses balance** tools start paid wo
 |---|---|---|---|
 | `answers_prompts` | Lists a brand’s saved prompts, with optional filters. | `domain` (+9 optional) | Read-only |
 | `answers_prompt` | Returns one saved prompt by its id. | `domain`, `id` | Read-only |
-| `answers_prompts_create` | Adds prompts you wrote to the brand’s library (inactive unless you say active). | `domain`, `prompts` (+1 optional) | Saves data |
+| `answers_prompts_create` | Adds prompts you wrote to the brand’s library (inactive unless you say active); billed per prompt sent. | `domain`, `prompts` (+1 optional) | Uses balance |
+| `answers_prompts_import` | Adds many prompts from CSV text you already have, 1 to 1000 rows in one call; billed per prompt in the file. | `domain`, `csv` (+2 optional) | Uses balance |
 | `answers_prompt_update` | Edits one prompt’s text, topic, intent, branding or language; the id stays the same. | `domain`, `id` (+5 optional) | Saves data |
 | `answers_prompts_move` | Moves prompts to active (asked by every run) or inactive (kept, asked only when a run names them). | `domain`, `ids`, `status` | Saves data |
 | `answers_prompts_delete` | Deletes prompts by id; past answers of earlier runs stay in those runs. | `domain`, `ids` | Deletes data |
