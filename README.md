@@ -1,6 +1,7 @@
 # MoltMentions MCP server
 
 [![AllMCPs Verified](https://allmcps.com/api/badge/moltmentions)](https://allmcps.com/mcp/moltmentions?verify=df1e7b3f-0d8c-4563-99d1-edf9bb1a0386)
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=moltmentions&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.moltmentions.dev%2Fv1%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
 **Ask your AI assistant how AI search talks about your brand.** [MoltMentions](https://moltmentions.dev) asks the questions your buyers ask on the AI engines, stores every answer, and shows how often your brand is mentioned and cited, who is named instead, and what to fix. This hosted MCP server puts all of it inside Claude, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI and any other MCP-compatible tool.
 
@@ -16,6 +17,8 @@ You add one URL to your AI tool and sign in once. There is nothing to install or
 | **Docs** | https://docs.moltmentions.dev/mcp/introduction |
 | **Registry name** | `dev.moltmentions/mcp` |
 | **Support** | support@moltmentions.dev |
+| **Privacy policy** | https://moltmentions.dev/legal/privacy |
+| **Terms** | https://moltmentions.dev/legal/terms |
 
 ## What you can do
 
@@ -260,6 +263,7 @@ MoltMentions is pay-as-you-go from a prepaid balance, with a free starter balanc
 - [Overview](https://docs.moltmentions.dev/mcp/introduction), [Setup](https://docs.moltmentions.dev/mcp/setup), [Tools](https://docs.moltmentions.dev/mcp/tools) and [Prompts](https://docs.moltmentions.dev/mcp/prompts)
 - Where this server is listed: [docs.moltmentions.dev/mcp/directories](https://docs.moltmentions.dev/mcp/directories)
 - Questions or problems: support@moltmentions.dev
+- [Privacy policy](https://moltmentions.dev/legal/privacy) and [Terms](https://moltmentions.dev/legal/terms)
 
 ## About this repository
 
