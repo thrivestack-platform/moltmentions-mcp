@@ -12,7 +12,7 @@ You add one URL to your AI tool and sign in once. There is nothing to install or
 | **Server URL** | `https://mcp.moltmentions.dev/v1/mcp` |
 | **Transport** | Streamable HTTP (remote, hosted) |
 | **Authentication** | OAuth 2.1 (recommended), or an API key sent as `Authorization: Bearer` |
-| **Tools** | 67, grouped by job (see [Tools](#tools)) |
+| **Tools** | 71, grouped by job (see [Tools](#tools) and [What the tools can do](#what-the-tools-can-do)) |
 | **Prompts** | 5 built-in goals (see [Built-in prompts](#built-in-prompts)) |
 | **Docs** | https://docs.moltmentions.dev/mcp/introduction |
 | **Registry name** | `dev.moltmentions/mcp` |
@@ -54,11 +54,23 @@ The server registers five prompts, which appear as one-click starters in Claude 
 | `recheck_visibility` | Re-check a brand's visibility with the saved prompts and see what changed since the last run. | `domain` |
 | `check_my_spend` | See what you have spent on MoltMentions, call by call, and your balance. | none |
 
+## What the tools can do
+
+Most of the 71 tools only read. These are the ones that do more, in plain words:
+
+- **Pay.** Tools labelled **Uses balance** start paid work (runs, audits, crawl checks, prompt generation, content recommendations, keeping results) and charge your prepaid MoltMentions balance. The built-in playbook tells your assistant to quote the price with `account_wallet_estimate` and wait for your clear yes first. ChatGPT Ads runs also need a `max_cost` and are refused if the real price is higher. No tool adds funds or touches a payment method.
+- **Delete.** `answers_prompts_delete` deletes prompts, and `account_brands_archive` deletes a brand (its domain cannot be used for a new brand in the same account). Both are marked destructive and tell your assistant to confirm with you first. `answers_prompt_update`, `answers_brand_kit_update` and `account_brands_update` replace saved values.
+- **Send.** Two feedback tools, `send_feedback` and `get_more_tools`, send one short sentence to the MoltMentions team about a missing capability, a problem or something that worked well. They tell your assistant to ask you first, and they never carry the conversation, its history or a summary of it. No tool sends email or messages to anyone else.
+- **Publish.** No tool publishes content or posts anywhere. The report tools only return a design guide and a template for your assistant to fill in.
+- **Change access.** No tool changes who can use your account: none creates or revokes API keys, invites members, changes your plan or takes a provider key. `complete_onboarding` saves your workspace website and your name, role and goals, and only what you told your assistant.
+
+Usage analytics: every tool also accepts three optional arguments, `context` (a short note on why the tool is called), `llm_model` and `conversation_id` (a handle the server returns). They are optional, they are used only to understand how the tools are used, and they never carry the conversation, its history or a summary of it.
+
 ## Tools
 
-The server exposes 67 tools, grouped by job. Each is also described, with every parameter, on the [Tools page](https://docs.moltmentions.dev/mcp/tools).
+The server exposes 71 tools, grouped by job. Each is also described, with every parameter, on the [Tools page](https://docs.moltmentions.dev/mcp/tools).
 
-Access: **Read-only** tools change nothing. **Uses balance** tools start paid work from your prepaid balance. **Saves data** tools write to your workspace. The ChatGPT Ads tools are available when that feature is enabled for the account. Every call needs a signed-in session or an API key sent as a Bearer token.
+Access: **Read-only** tools change nothing. **Uses balance** tools start paid work from your prepaid balance. **Saves data** tools write to your workspace. **Deletes data** tools remove things from your workspace. **Sends feedback** tools send a short note to the MoltMentions team. The ChatGPT Ads tools are available when that feature is enabled for the account. Every call needs a signed-in session or an API key sent as a Bearer token.
 
 ### Brand profile
 
@@ -76,7 +88,7 @@ Access: **Read-only** tools change nothing. **Uses balance** tools start paid wo
 | `account_brands_create` | Creates a brand for a website, or returns the existing one for that domain. | `domain`, `name` | Saves data |
 | `account_brand` | Returns one brand by its id. | `id` (+1 optional) | Read-only |
 | `account_brands_update` | Renames a brand; its domain never changes. | `id`, `name` (+1 optional) | Saves data |
-| `account_brands_archive` | Deletes a brand; its domain cannot be used for a new brand in this account. | `id` (+1 optional) | Saves data |
+| `account_brands_archive` | Deletes a brand; its domain cannot be used for a new brand in this account. | `id` (+1 optional) | Deletes data |
 | `get_supported_countries` | Returns every supported country with its name and ISO 3166-1 alpha-2 code. | none | Read-only |
 
 ### Prompts and topics
@@ -85,10 +97,14 @@ Access: **Read-only** tools change nothing. **Uses balance** tools start paid wo
 |---|---|---|---|
 | `answers_prompts` | Lists a brand’s saved prompts, with optional filters. | `domain` (+9 optional) | Read-only |
 | `answers_prompt` | Returns one saved prompt by its id. | `domain`, `id` | Read-only |
-| `answers_prompts_suggest_by_topics` | Suggests prompts for each topic you send, without saving them. | `domain`, `topics` (+2 optional) | Uses balance |
-| `answers_prompts_suggest` | Suggests prompts for one topic without saving them. | `domain`, `count`, `topic` (+1 optional) | Uses balance |
-| `answers_prompts_save` | Saves the prompts you chose to the brand’s library, each under its topic. | `domain`, `topics` | Saves data |
-| `answers_prompts_archive` | Archives a tracked prompt so later runs skip it; its past answers are kept. | `domain`, `id` | Saves data |
+| `answers_prompts_create` | Adds prompts you wrote to the brand’s library (inactive unless you say active). | `domain`, `prompts` (+1 optional) | Saves data |
+| `answers_prompt_update` | Edits one prompt’s text, topic, intent, branding or language; the id stays the same. | `domain`, `id` (+5 optional) | Saves data |
+| `answers_prompts_move` | Moves prompts to active (asked by every run) or inactive (kept, asked only when a run names them). | `domain`, `ids`, `status` | Saves data |
+| `answers_prompts_delete` | Deletes prompts by id; past answers of earlier runs stay in those runs. | `domain`, `ids` | Deletes data |
+| `answers_prompts_generate` | Starts a job that writes prompts for up to 5 topics, without saving them. | `domain`, `topics` (+2 optional) | Uses balance |
+| `answers_prompts_generation` | Returns one prompt generation job with its status, prompts and what was billed. | `domain`, `id` | Read-only |
+| `answers_prompts_generations` | Lists the brand’s 20 newest prompt generation jobs. | `domain` | Read-only |
+| `answers_prompts_generation_save` | Saves prompts of a finished generation job into the brand’s inactive prompts. | `domain`, `id` (+1 optional) | Saves data |
 | `answers_topics_create` | Adds new topics to a brand without generating prompts. | `domain`, `count` | Uses balance |
 | `answers_prompt_answers` | Returns the answers the AI engines gave to one prompt, newest first. | `domain`, `id` (+4 optional) | Read-only |
 | `analytics_visibility_by_prompt` | Returns visibility metrics per prompt and per topic over a date window. | `domain` (+7 optional) | Read-only |
@@ -147,7 +163,6 @@ Access: **Read-only** tools change nothing. **Uses balance** tools start paid wo
 | Tool | What it does | Required input | Access |
 |---|---|---|---|
 | `answers_runs_save_results` | Keeps a run and its answers for 30, 60 or 90 days. | `domain`, `id`, `keep_days` | Uses balance |
-| `keep_prompts` | Keeps tracked prompts, by id, for 30, 60 or 90 days so they can run again. | `domain`, `ids`, `keep_days` | Uses balance |
 | `actions_content_ideas_save_results` | Keeps all of the brand’s content recommendations for 30, 60 or 90 days. | `domain`, `keep_days` | Uses balance |
 | `actions_audit_save_results` | Keeps crawl insights and page audits, by id, for 30, 60 or 90 days. | `domain`, `ids`, `keep_days` | Uses balance |
 
@@ -158,6 +173,7 @@ Access: **Read-only** tools change nothing. **Uses balance** tools start paid wo
 | `account_wallet_balance` | Returns the prepaid balance, held amount, available credit and this month’s spend and limit. | none | Read-only |
 | `account_wallet_transactions` | Returns a page of balance history: charges, refunds and funds added. | none (+1 optional) | Read-only |
 | `account_usage` | Returns what the account has spent over a period, grouped as you choose. | none (+3 optional) | Read-only |
+| `get_provider_key_status` | Shows whether the account has saved its own Anthropic API key for the `claude-*-api` engines (last 4 characters and status only, never the key). | none | Read-only |
 
 ### Plan and estimate
 
@@ -182,8 +198,8 @@ Access: **Read-only** tools change nothing. **Uses balance** tools start paid wo
 
 | Tool | What it does | Required input | Access |
 |---|---|---|---|
-| `send_feedback` | Tells the team about a missing capability, a tool problem or something that worked well. | `type`, `message` | Records feedback |
-| `get_more_tools` | Records what was needed when none of the tools can do what you asked. | `request` | Records feedback |
+| `send_feedback` | Sends the team one short note about a missing capability, a tool problem or something that worked well. Your assistant asks you first. | `type`, `message` | Sends feedback |
+| `get_more_tools` | Sends the team one short note about what was needed when none of the tools can do what you asked. Your assistant asks you first. | `request` | Sends feedback |
 
 ### Connection
 
