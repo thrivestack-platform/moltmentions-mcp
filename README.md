@@ -29,7 +29,7 @@ You add one URL to your AI tool and sign in once. There is nothing to install or
 5. **See what the engines cite.** List the websites and pages the engines draw on, most-cited first.
 6. **Fix the gaps.** Turn gaps in the answers into content recommendations, audit your whole site or a single page for AI readiness, check how well AI crawlers can read it, and get a brief to write each piece from.
 7. **Monitor ChatGPT Ads.** See which ads ChatGPT shows on your prompts, who the rival advertisers are and why you show few or none (available when the feature is enabled for the account).
-8. **Plan, report and track spend.** See an estimate before anything uses your balance, get report templates and design guides, and read your balance, history and usage.
+8. **Plan, report and track spend.** See an estimate before most paid work (runs, audits, crawl checks, prompt generation, topics, recommendations), get report templates and design guides, and read your balance, history and usage.
 
 ### Supported AI engines
 
@@ -299,7 +299,7 @@ An unauthenticated request returns `401` with OAuth discovery metadata. That is 
 
 ## Pricing
 
-MoltMentions is pay-as-you-go from a prepaid balance, with a free starter balance for new accounts and no monthly fee. Tools labelled **Uses balance** start paid work: ask for a cost estimate first (`account_wallet_estimate`), and your AI client may ask you to confirm before it runs. See your balance, history and usage with `account_wallet_balance`, `account_wallet_transactions` and `account_usage`.
+MoltMentions is pay-as-you-go from a prepaid balance, with a free starter balance for new accounts and no monthly fee. Tools labelled **Uses balance** start paid work: ask for a cost estimate first with `account_wallet_estimate` where one is available (adding or importing prompts is billed per prompt and reports what it charged, but has no estimate), and your AI client may ask you to confirm before it runs. See your balance, history and usage with `account_wallet_balance`, `account_wallet_transactions` and `account_usage`.
 
 ## Documentation and support
 
