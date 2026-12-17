@@ -218,6 +218,32 @@ claude mcp add --transport http moltmentions https://mcp.moltmentions.dev/v1/mcp
 }
 ```
 
+### Cline
+
+Cline needs the transport named in its settings. Without `"type": "streamableHttp"` it falls back to the older SSE transport and the connection fails with a 405 error.
+
+1. [Create an API key](https://docs.moltmentions.dev/mcp/setup#create-api-key) in your MoltMentions account.
+2. In Cline, open the MCP Servers panel, choose the Configure tab and click **Configure MCP Servers**. This opens `cline_mcp_settings.json`.
+3. Add this entry, replacing `YOUR_API_KEY` with your key:
+
+```json
+{
+  "mcpServers": {
+    "moltmentions": {
+      "type": "streamableHttp",
+      "url": "https://mcp.moltmentions.dev/v1/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+You can also use the **Remote Servers** tab: enter the name `moltmentions`, the URL `https://mcp.moltmentions.dev/v1/mcp`, choose **Streamable HTTP** and add the `Authorization` header.
+
+Ask Cline to call `check_connection` to confirm it works. Cline's agent can follow [llms-install.md](llms-install.md) to do all of this.
+
 ### Clients without OAuth support (for example Windsurf, Gemini CLI)
 
 Create an API key in your MoltMentions account and send it as a header:
