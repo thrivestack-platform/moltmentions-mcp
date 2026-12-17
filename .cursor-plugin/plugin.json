@@ -1,0 +1,16 @@
+{
+  "name": "moltmentions",
+  "displayName": "MoltMentions",
+  "version": "1.0.0",
+  "description": "AI visibility and AI search API for brands. Track how AI search engines mention and cite your brand: share of voice, citations, page audits, and AEO and GEO content fixes.",
+  "author": {
+    "name": "MoltMentions",
+    "email": "support@moltmentions.dev",
+    "url": "https://moltmentions.dev"
+  },
+  "homepage": "https://moltmentions.dev",
+  "repository": "https://github.com/thrivestack-platform/moltmentions-mcp",
+  "license": "MIT",
+  "keywords": ["mcp", "ai-visibility", "ai-search", "aeo", "geo", "brand-monitoring"],
+  "logo": "assets/logo.png"
+}
