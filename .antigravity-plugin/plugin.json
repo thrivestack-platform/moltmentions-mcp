@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "moltmentions",
+  "displayName": "MoltMentions",
+  "version": "1.0.0",
+  "description": "Track how AI Engines mention and cite your brand: share of voice, citations, page audits and content fixes. Uses a prepaid balance.",
+  "logo": "assets/logo-padded.png",
+  "suggestedPrompts": [
+    "How visible is my brand in AI answers, and who is named instead of us?",
+    "Which pages do AI Engines cite for the prompts I track?",
+    "What should I fix first to get mentioned more often?"
+  ],
+  "author": {
+    "name": "MoltMentions",
+    "email": "support@moltmentions.dev",
+    "url": "https://moltmentions.dev"
+  },
+  "homepage": "https://docs.moltmentions.dev/mcp/introduction",
+  "repository": "https://github.com/thrivestack-platform/moltmentions-mcp",
+  "license": "MIT",
+  "keywords": ["mcp", "ai-visibility", "ai-search", "aeo", "geo", "brand-monitoring"]
+}
