@@ -27,9 +27,9 @@ You add one URL to your AI tool and sign in once. There is nothing to install or
 3. **Run them on AI engines.** Ask your saved prompts on up to nine engines, for all prompts or only one topic, country or language.
 4. **Read the answers.** Read every answer of a run, one prompt over time, and visibility per prompt, topic and overall: mentions, citations, share of voice and who wins instead.
 5. **See what the engines cite.** List the websites and pages the engines draw on, most-cited first.
-6. **Fix the gaps.** Turn gaps in the answers into content recommendations, audit your whole site or a single page for AI readiness, check how well AI crawlers can read it, and get a brief to write each piece from.
+6. **Fix the gaps.** Turn gaps in the answers into content recommendations, audit your whole site or a single page for AI readiness, check whether AI search can reach, read and quote your pages, and get a brief to write each piece from.
 7. **Monitor ChatGPT Ads.** See which ads ChatGPT shows on your prompts, who the rival advertisers are and why you show few or none (available when the feature is enabled for the account).
-8. **Plan, report and track spend.** See an estimate before most paid work (runs, audits, crawl checks, prompt generation, topics, recommendations), get report templates and design guides, and read your balance, history and usage.
+8. **Plan, report and track spend.** See an estimate before most paid work (runs, audits, technical checks, prompt generation, topics, recommendations), get report templates and design guides, and read your balance, history and usage.
 
 ### Supported AI engines
 
@@ -56,9 +56,9 @@ The server registers five prompts, which appear as one-click starters in Claude 
 
 ## What the tools can do
 
-Most of the 72 tools only read. These are the ones that do more, in plain words:
+Most of the 70 tools only read. These are the ones that do more, in plain words:
 
-- **Pay.** Tools labelled **Uses balance** start paid work (runs, audits, crawl checks, adding or importing prompts, prompt generation, content recommendations, keeping results) and charge your prepaid MoltMentions balance. The built-in playbook tells your assistant to quote the price with `account_wallet_estimate` where a quote is available and to wait for your clear yes first. Every call that spends balance reports what it billed. ChatGPT Ads runs also need a `max_cost` and are refused if the real price is higher. No tool adds funds or touches a payment method.
+- **Pay.** Tools labelled **Uses balance** start paid work (runs, audits, technical checks, adding or importing prompts, prompt generation, content recommendations, keeping results) and charge your prepaid MoltMentions balance. The built-in playbook tells your assistant to quote the price with `account_wallet_estimate` where a quote is available and to wait for your clear yes first. Every call that spends balance reports what it billed. ChatGPT Ads runs also need a `max_cost` and are refused if the real price is higher. No tool adds funds or touches a payment method.
 - **Delete.** `answers_prompts_delete` deletes prompts, and `account_brands_archive` deletes a brand (its domain cannot be used for a new brand in the same account). Both are marked destructive and tell your assistant to confirm with you first. `answers_prompt_update`, `answers_brand_kit_update` and `account_brands_update` replace saved values.
 - **Send.** Two feedback tools, `send_feedback` and `get_more_tools`, send one short sentence to the MoltMentions team about a missing capability, a problem or something that worked well. They tell your assistant to ask you first, and they never carry the conversation, its history or a summary of it. No tool sends email or messages to anyone else.
 - **Publish.** No tool publishes content or posts anywhere. The report tools only return a design guide and a template for your assistant to fill in.
@@ -68,7 +68,7 @@ Usage analytics: every tool also accepts three optional arguments, `context` (a 
 
 ## Tools
 
-The server exposes 72 tools, grouped by job. Each is also described, with every parameter, on the [Tools page](https://docs.moltmentions.dev/mcp/tools).
+The server exposes 70 tools, grouped by job. Each is also described, with every parameter, on the [Tools page](https://docs.moltmentions.dev/mcp/tools).
 
 Access: **Read-only** tools change nothing. **Uses balance** tools start paid work from your prepaid balance. **Saves data** tools write to your workspace. **Deletes data** tools remove things from your workspace. **Sends feedback** tools send a short note to the MoltMentions team. The ChatGPT Ads tools are available when that feature is enabled for the account. Every call needs a signed-in session or an API key sent as a Bearer token.
 
@@ -134,16 +134,14 @@ Access: **Read-only** tools change nothing. **Uses balance** tools start paid wo
 | `actions_content_ideas_recommendations` | Generates content recommendations from the gaps in a finished run’s answers. | `domain`, `onsite_count`, `earned_count` | Uses balance |
 | `actions_content_ideas_status` | Returns the status of a content recommendation job. | `run_id` (+1 optional) | Read-only |
 | `actions_content_ideas` | Lists the content recommendations generated for a brand. | `domain` (+2 optional) | Read-only |
-| `actions_audit_start` | Audits the brand’s website for AI visibility and lists what to fix first. | `domain` | Uses balance |
-| `actions_audits` | Lists a brand’s whole-site audits started with `actions_audit_start`, newest first. | none (+5 optional) | Read-only |
-| `actions_audit` | Returns one whole-site audit by its id with its status, scores and results. | `id` (+1 optional) | Read-only |
-| `actions_audit_fixes` | Returns the prioritised recommendations of one whole-site audit. | `id` (+1 optional) | Read-only |
-| `actions_crawl_insights_start` | Checks how well AI crawlers can read the brand’s website. | `domain` | Uses balance |
-| `actions_crawl_insight` | Returns one crawl check with its score, detected technology and checks. | `id` (+1 optional) | Read-only |
-| `actions_crawl_insights` | Lists a brand’s earlier crawl checks, newest first. | `domain` | Read-only |
-| `actions_page_audit_start` | Audits one page of the brand’s website with content and structured-data checks. | `domain`, `page_url` | Uses balance |
-| `actions_page_audit` | Returns one page audit with its score and checks. | `id` (+1 optional) | Read-only |
-| `actions_page_audits` | Lists a brand’s earlier page audits, newest first. | `domain` | Read-only |
+| `actions_recommendations_site_audit_start` | Runs all four technical recommendation checks on the brand’s website in one audit. | `domain` (+1 optional) | Uses balance |
+| `actions_recommendations_page_audit_start` | Audits one page: SEO discoverability, entity structuring and answer-ready content. | `domain`, `page_url` (+1 optional) | Uses balance |
+| `actions_recommendations_technical_accessibility_start` | Checks whether AI search can reach and read the brand’s website. | `domain` (+1 optional) | Uses balance |
+| `actions_recommendations_seo_discoverability_start` | Checks whether search and AI answers can index, quote and find one page. | `domain`, `page_url` (+1 optional) | Uses balance |
+| `actions_recommendations_entity_structuring_start` | Checks whether the markup of one page says who the brand is and what it sells. | `domain`, `page_url` (+1 optional) | Uses balance |
+| `actions_recommendations_answer_ready_content_start` | Checks whether an AI answer can quote one page. | `domain`, `page_url` (+1 optional) | Uses balance |
+| `actions_recommendations` | Lists a brand’s earlier audits and checks, newest first. | `domain` | Read-only |
+| `actions_recommendation` | Returns one audit or check with its score and, for each check, how to fix it. | `id` (+1 optional) | Read-only |
 | `actions_content_ideas_outline_create` | Returns a brief for each on-site recommendation you name, to write its outline from. | `domain`, `recommendation_ids` | Uses balance |
 
 ### ChatGPT Ads
@@ -165,7 +163,7 @@ Access: **Read-only** tools change nothing. **Uses balance** tools start paid wo
 |---|---|---|---|
 | `answers_runs_save_results` | Keeps a run and its answers for 30, 60 or 90 days. | `domain`, `id`, `keep_days` | Uses balance |
 | `actions_content_ideas_save_results` | Keeps all of the brand’s content recommendations for 30, 60 or 90 days. | `domain`, `keep_days` | Uses balance |
-| `actions_audit_save_results` | Keeps crawl insights and page audits, by id, for 30, 60 or 90 days. | `domain`, `ids`, `keep_days` | Uses balance |
+| `actions_audit_save_results` | Keeps audits and checks, by id, for 30, 60 or 90 days, with the fixes your assistant wrote. | `domain`, `ids`, `keep_days` (+1 optional) | Uses balance |
 
 ### Balance and usage
 
